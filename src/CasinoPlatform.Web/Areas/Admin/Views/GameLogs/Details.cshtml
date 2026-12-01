@@ -1,0 +1,26 @@
+@model GameLogDto
+@{
+    ViewData["Title"] = "Detail hry";
+}
+<h1 class="h3 mb-3">Detail hry</h1>
+<dl class="row">
+    <dt class="col-sm-3">Id</dt><dd class="col-sm-9 small"><code>@Model.Id</code></dd>
+    <dt class="col-sm-3">Hráč</dt><dd class="col-sm-9">@Model.UserName</dd>
+    <dt class="col-sm-3">Hra</dt><dd class="col-sm-9">@Model.GameName</dd>
+    <dt class="col-sm-3">Čas</dt><dd class="col-sm-9">@Model.PlayedAt.ToLocalTime().ToString("G")</dd>
+    <dt class="col-sm-3">Výsledek</dt><dd class="col-sm-9">@Model.Outcome</dd>
+    <dt class="col-sm-3">Sázka</dt><dd class="col-sm-9">@Model.BetAmount.ToString("N2")</dd>
+    <dt class="col-sm-3">Násobitel</dt><dd class="col-sm-9">@Model.Multiplier.ToString("0.####")×</dd>
+    <dt class="col-sm-3">Výplata</dt><dd class="col-sm-9">@Model.Payout.ToString("N2")</dd>
+    <dt class="col-sm-3">Zisk hráče</dt><dd class="col-sm-9 @(Model.Profit >= 0 ? "text-success" : "text-danger")">@Model.Profit.ToString("N2")</dd>
+</dl>
+<div class="d-flex gap-2">
+    <a asp-action="Index" class="btn btn-outline-secondary">Zpět</a>
+    @if (User.IsInRole(Roles.Admin))
+    {
+        <form asp-action="Delete" method="post" onsubmit="return confirm('Opravdu smazat záznam?');">
+            <input type="hidden" name="id" value="@Model.Id" />
+            <button type="submit" class="btn btn-outline-danger">Smazat záznam</button>
+        </form>
+    }
+</div>

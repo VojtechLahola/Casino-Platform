@@ -1,0 +1,7 @@
+@model PagedResult<WalletTransactionDto>
+@{
+    ViewData["Title"] = "Transakce";
+}
+<h1 class="h3 mb-3">Transakce <small class="text-secondary fs-6">(@Model.TotalCount)</small></h1>
+<partial name="_TransactionsTable" model="(Model.Items, true)" />
+<partial name="_Pager" model="(Model.Page, Model.TotalPages)" />

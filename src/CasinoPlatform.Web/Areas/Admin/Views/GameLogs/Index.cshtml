@@ -1,0 +1,22 @@
+@model PagedResult<GameLogDto>
+@{
+    ViewData["Title"] = "Historie her";
+    var filter = ViewBag.GameFilter as GameType?;
+    var userId = ViewBag.UserId as Guid?;
+}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <h1 class="h3 mb-0">Historie her <small class="text-secondary fs-6">(@Model.TotalCount)</small></h1>
+    <form method="get" class="d-flex gap-2">
+        @if (userId.HasValue) { <input type="hidden" name="userId" value="@userId" /> }
+        <select name="game" class="form-select form-select-sm" onchange="this.form.submit()">
+            <option value="">Všechny hry</option>
+            @foreach (var t in Enum.GetValues<GameType>())
+            {
+                <option value="@t" selected="@(filter == t)">@t</option>
+            }
+        </select>
+        <a class="btn btn-sm btn-outline-secondary text-nowrap" asp-action="Active">Rozehrané</a>
+    </form>
+</div>
+<partial name="_GameLogsTable" model="(Model.Items, true, true)" />
+<partial name="_Pager" model="(Model.Page, Model.TotalPages)" />

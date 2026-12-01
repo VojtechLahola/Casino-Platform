@@ -1,0 +1,30 @@
+@model DashboardStatsDto
+@{
+    ViewData["Title"] = "Přehled";
+}
+<h1 class="h3 mb-3">Přehled kasina</h1>
+<div class="row row-cols-1 row-cols-sm-2 row-cols-xl-3 g-3">
+    <div class="col"><div class="card"><div class="card-body">
+        <div class="text-secondary small">Uživatelů</div><div class="fs-3 fw-bold">@Model.UserCount</div>
+    </div></div></div>
+    <div class="col"><div class="card"><div class="card-body">
+        <div class="text-secondary small">Odehraných her</div><div class="fs-3 fw-bold">@Model.GamesPlayed</div>
+    </div></div></div>
+    <div class="col"><div class="card"><div class="card-body">
+        <div class="text-secondary small">Rozehraných her (Miny)</div><div class="fs-3 fw-bold">@Model.GamesInProgress</div>
+        <a class="small" asp-controller="GameLogs" asp-action="Active">Zobrazit</a>
+    </div></div></div>
+    <div class="col"><div class="card"><div class="card-body">
+        <div class="text-secondary small">Celkem vsazeno</div><div class="fs-3 fw-bold">@Model.TotalWagered.ToString("N2")</div>
+    </div></div></div>
+    <div class="col"><div class="card"><div class="card-body">
+        <div class="text-secondary small">Celkem vyplaceno</div><div class="fs-3 fw-bold">@Model.TotalPaidOut.ToString("N2")</div>
+    </div></div></div>
+    <div class="col"><div class="card"><div class="card-body">
+        <div class="text-secondary small">Zisk kasina</div>
+        <div class="fs-3 fw-bold @(Model.HouseProfit >= 0 ? "text-success" : "text-danger")">@Model.HouseProfit.ToString("N2")</div>
+    </div></div></div>
+    <div class="col"><div class="card"><div class="card-body">
+        <div class="text-secondary small">Aktivních promo kódů</div><div class="fs-3 fw-bold">@Model.ActivePromoCodes</div>
+    </div></div></div>
+</div>

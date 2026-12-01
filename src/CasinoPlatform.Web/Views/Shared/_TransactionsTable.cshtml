@@ -1,0 +1,43 @@
+@model (IReadOnlyList<WalletTransactionDto> Items, bool ShowUser)
+@{
+    string TypeName(TransactionType t) => t switch
+    {
+        TransactionType.WelcomeBonus => "Uvítací bonus",
+        TransactionType.Bet => "Sázka",
+        TransactionType.Win => "Výhra",
+        TransactionType.PromoCode => "Promo kód",
+        TransactionType.AdminAdjustment => "Úprava adminem",
+        _ => t.ToString()
+    };
+}
+<div class="table-responsive">
+    <table class="table table-sm table-striped align-middle">
+        <thead>
+            <tr>
+                <th>Čas</th>
+                @if (Model.ShowUser) { <th>Uživatel</th> }
+                <th>Typ</th>
+                <th class="d-none d-md-table-cell">Popis</th>
+                <th class="text-end">Částka</th>
+                <th class="text-end">Zůstatek po</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var t in Model.Items)
+            {
+                <tr>
+                    <td class="small">@t.CreatedAt.ToLocalTime().ToString("g")</td>
+                    @if (Model.ShowUser) { <td>@t.UserName</td> }
+                    <td>@TypeName(t.Type)</td>
+                    <td class="d-none d-md-table-cell small">@t.Description</td>
+                    <td class="text-end @(t.Amount >= 0 ? "text-success" : "text-danger")">@t.Amount.ToString("+#,0.00;-#,0.00;0.00")</td>
+                    <td class="text-end">@t.BalanceAfter.ToString("N2")</td>
+                </tr>
+            }
+            @if (Model.Items.Count == 0)
+            {
+                <tr><td colspan="6" class="text-center text-secondary">Žádné transakce.</td></tr>
+            }
+        </tbody>
+    </table>
+</div>

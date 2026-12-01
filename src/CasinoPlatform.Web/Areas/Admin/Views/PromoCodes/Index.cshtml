@@ -1,0 +1,33 @@
+@model IReadOnlyList<PromoCodeDto>
+@{
+    ViewData["Title"] = "Promo kódy";
+}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Promo kódy</h1>
+    <a class="btn btn-primary btn-sm" asp-action="Create">+ Nový kód</a>
+</div>
+<div class="table-responsive">
+    <table class="table table-sm table-striped align-middle">
+        <thead><tr><th>Kód</th><th class="text-end">Částka</th><th class="text-end">Použito</th><th>Platný do</th><th>Stav</th><th></th></tr></thead>
+        <tbody>
+            @foreach (var c in Model)
+            {
+                <tr>
+                    <td><code>@c.Code</code></td>
+                    <td class="text-end">@c.Amount.ToString("N2")</td>
+                    <td class="text-end">@c.UsedCount / @c.MaxUses</td>
+                    <td>@(c.ValidUntil?.ToString("d") ?? "bez omezení")</td>
+                    <td>@if (c.IsActive) { <span class="badge text-bg-success">aktivní</span> } else { <span class="badge text-bg-secondary">neaktivní</span> }</td>
+                    <td class="text-end text-nowrap">
+                        <a class="btn btn-sm btn-outline-primary" asp-action="Edit" asp-route-id="@c.Id">Upravit</a>
+                        <a class="btn btn-sm btn-outline-danger" asp-action="Delete" asp-route-id="@c.Id">Smazat</a>
+                    </td>
+                </tr>
+            }
+            @if (Model.Count == 0)
+            {
+                <tr><td colspan="6" class="text-center text-secondary">Žádné promo kódy.</td></tr>
+            }
+        </tbody>
+    </table>
+</div>

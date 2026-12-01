@@ -1,0 +1,34 @@
+@model IReadOnlyList<ActiveGameDto>
+@{
+    ViewData["Title"] = "Rozehrané hry";
+}
+<h1 class="h3 mb-3">Stavové hry (Miny)</h1>
+<div class="table-responsive">
+    <table class="table table-sm table-striped align-middle">
+        <thead><tr><th>Začátek</th><th>Hráč</th><th class="text-end">Sázka</th><th class="text-end">Min</th><th class="text-end">Násobitel</th><th>Stav</th></tr></thead>
+        <tbody>
+            @foreach (var g in Model)
+            {
+                <tr>
+                    <td class="small">@g.CreatedAt.ToLocalTime().ToString("g")</td>
+                    <td>@g.UserName</td>
+                    <td class="text-end">@g.BetAmount.ToString("N2")</td>
+                    <td class="text-end">@g.MineCount</td>
+                    <td class="text-end">@g.CurrentMultiplier.ToString("0.####")×</td>
+                    <td>
+                        @switch (g.Status)
+                        {
+                            case ActiveGameStatus.InProgress: <span class="badge text-bg-info">probíhá</span> break;
+                            case ActiveGameStatus.CashedOut: <span class="badge text-bg-success">vybráno</span> break;
+                            default: <span class="badge text-bg-danger">prohra</span> break;
+                        }
+                    </td>
+                </tr>
+            }
+            @if (Model.Count == 0)
+            {
+                <tr><td colspan="6" class="text-center text-secondary">Žádné hry.</td></tr>
+            }
+        </tbody>
+    </table>
+</div>

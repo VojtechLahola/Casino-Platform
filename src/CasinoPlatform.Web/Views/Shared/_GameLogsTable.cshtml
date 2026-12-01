@@ -1,0 +1,41 @@
+@model (IReadOnlyList<GameLogDto> Items, bool ShowUser, bool AdminActions)
+<div class="table-responsive">
+    <table class="table table-sm table-striped align-middle">
+        <thead>
+            <tr>
+                <th>Čas</th>
+                @if (Model.ShowUser) { <th>Hráč</th> }
+                <th>Hra</th>
+                <th class="d-none d-md-table-cell">Výsledek</th>
+                <th class="text-end">Sázka</th>
+                <th class="text-end">Násobitel</th>
+                <th class="text-end">Výplata</th>
+                <th class="text-end">Zisk</th>
+                @if (Model.AdminActions) { <th></th> }
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var l in Model.Items)
+            {
+                <tr>
+                    <td class="small">@l.PlayedAt.ToLocalTime().ToString("g")</td>
+                    @if (Model.ShowUser) { <td>@l.UserName</td> }
+                    <td>@l.GameName</td>
+                    <td class="d-none d-md-table-cell small">@l.Outcome</td>
+                    <td class="text-end">@l.BetAmount.ToString("N2")</td>
+                    <td class="text-end">@l.Multiplier.ToString("0.####")×</td>
+                    <td class="text-end">@l.Payout.ToString("N2")</td>
+                    <td class="text-end @(l.Profit >= 0 ? "text-success" : "text-danger")">@l.Profit.ToString("+#,0.00;-#,0.00;0.00")</td>
+                    @if (Model.AdminActions)
+                    {
+                        <td class="text-end"><a class="btn btn-sm btn-outline-secondary" asp-area="Admin" asp-controller="GameLogs" asp-action="Details" asp-route-id="@l.Id">Detail</a></td>
+                    }
+                </tr>
+            }
+            @if (Model.Items.Count == 0)
+            {
+                <tr><td colspan="9" class="text-center text-secondary">Žádné odehrané hry.</td></tr>
+            }
+        </tbody>
+    </table>
+</div>

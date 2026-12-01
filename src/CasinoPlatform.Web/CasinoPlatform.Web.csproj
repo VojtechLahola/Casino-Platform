@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>CasinoPlatform.Web</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="9.0.23">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\CasinoPlatform.Application\CasinoPlatform.Application.csproj" />
+    <!-- Infrastructure se používá pouze pro konfiguraci (DI registrace + seed) v Program.cs -->
+    <ProjectReference Include="..\CasinoPlatform.Infrastructure\CasinoPlatform.Infrastructure.csproj" />
+  </ItemGroup>
+
+</Project>

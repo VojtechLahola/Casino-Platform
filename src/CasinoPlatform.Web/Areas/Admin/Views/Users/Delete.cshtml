@@ -1,0 +1,11 @@
+@model UserDto
+@{
+    ViewData["Title"] = "Smazat uživatele";
+}
+<h1 class="h3 mb-3 text-danger">Smazat uživatele</h1>
+<p>Opravdu chceš smazat uživatele <strong>@Model.UserName</strong> (@Model.Email)? Smažou se i jeho historie her a transakce. Akci nelze vrátit.</p>
+<form asp-action="Delete" method="post">
+    <input type="hidden" name="id" value="@Model.Id" />
+    <button type="submit" class="btn btn-danger">Smazat</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">Zrušit</a>
+</form>

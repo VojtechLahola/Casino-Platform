@@ -17,6 +17,7 @@ public class ApplicationDbContextFactory : IDesignTimeDbContextFactory<Applicati
             .SetBasePath(basePath)
             .AddJsonFile("appsettings.json", optional: true)
             .AddJsonFile("appsettings.Development.json", optional: true)
+            .AddJsonFile("appsettings.Development.local.json", optional: true)
             .AddEnvironmentVariables()
             .Build();
 
@@ -40,11 +41,11 @@ public class ApplicationDbContextFactory : IDesignTimeDbContextFactory<Applicati
         if (File.Exists(Path.Combine(current, "appsettings.json")))
             return current;
 
-        var apiPath = Path.GetFullPath(Path.Combine(current, "..", "CasinoPlatform.API"));
+        var apiPath = Path.GetFullPath(Path.Combine(current, "..", "CasinoPlatform.Web"));
         if (File.Exists(Path.Combine(apiPath, "appsettings.json")))
             return apiPath;
 
-        var apiFromRoot = Path.GetFullPath(Path.Combine(current, "src", "CasinoPlatform.API"));
+        var apiFromRoot = Path.GetFullPath(Path.Combine(current, "src", "CasinoPlatform.Web"));
         if (File.Exists(Path.Combine(apiFromRoot, "appsettings.json")))
             return apiFromRoot;
 

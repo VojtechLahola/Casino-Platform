@@ -1,0 +1,91 @@
+@model MinesViewModel
+@{
+    ViewData["Title"] = Model.Game.Name;
+    var state = Model.State;
+    var inProgress = state != null && !state.IsFinished;
+}
+<partial name="_GameHeader" model="Model.Game" />
+
+<div class="row">
+    <div class="col-md-5">
+        @if (inProgress)
+        {
+            @* Probíhající hra – informace a tlačítko pro výběr výhry *@
+            <p>
+                Sázka: @state!.BetAmount.ToString("N2")<br />
+                Počet min: @state.MineCount<br />
+                Aktuální násobitel: @state.CurrentMultiplier.ToString("0.####")×<br />
+                Možná výhra: <strong>@state.PotentialPayout.ToString("N2")</strong>
+            </p>
+            <form asp-action="MinesCashOut" method="post">
+                <button type="submit" class="btn btn-success" disabled="@(state.RevealedPositions.Count == 0)">Vybrat výhru</button>
+            </form>
+        }
+        else
+        {
+            @* Žádná rozehraná hra – formulář pro novou hru *@
+            <form asp-action="MinesStart" method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                <div class="mb-3">
+                    <label asp-for="Request.BetAmount" class="form-label"></label>
+                    <input asp-for="Request.BetAmount" type="number" step="0.01" class="form-control" />
+                    <span asp-validation-for="Request.BetAmount" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Request.MineCount" class="form-label"></label>
+                    <input asp-for="Request.MineCount" type="number" min="1" max="24" class="form-control" />
+                    <span asp-validation-for="Request.MineCount" class="text-danger"></span>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Začít hru</button>
+            </form>
+        }
+
+        @if (state != null && state.IsFinished)
+        {
+            <div class="alert mt-3 @(state.Status == ActiveGameStatus.CashedOut ? "alert-success" : "alert-danger")">
+                @if (state.Status == ActiveGameStatus.CashedOut)
+                {
+                    <text>Výhra @state.PotentialPayout.ToString("N2") (@state.CurrentMultiplier.ToString("0.####")×)</text>
+                }
+                else
+                {
+                    <text>Prohra – trefil jsi minu.</text>
+                }
+                <br />Nový zůstatek: @state.NewBalance.ToString("N2")
+            </div>
+        }
+    </div>
+
+    <div class="col-md-7">
+        @* Mřížka 5×5: každé neodkryté políčko je tlačítko, které odešle svou pozici na server *@
+        <div class="mines-grid">
+            @for (var i = 0; i < 25; i++)
+            {
+                if (state != null && state.RevealedPositions.Contains(i))
+                {
+                    <div class="mine-tile safe">OK</div>
+                }
+                else if (state != null && state.MinePositions.Contains(i))
+                {
+                    <div class="mine-tile mine">X</div>
+                }
+                else if (inProgress)
+                {
+                    <form asp-action="MinesReveal" method="post">
+                        <input type="hidden" name="position" value="@i" />
+                        <button type="submit" class="mine-tile">?</button>
+                    </form>
+                }
+                else
+                {
+                    <div class="mine-tile"></div>
+                }
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

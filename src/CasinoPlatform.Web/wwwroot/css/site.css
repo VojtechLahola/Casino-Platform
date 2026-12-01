@@ -1,0 +1,26 @@
+/* Mřížka 5×5 pro hru Miny */
+.mines-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  max-width: 350px;
+}
+
+.mines-grid form {
+  margin: 0;
+}
+
+.mine-tile {
+  width: 100%;
+  aspect-ratio: 1;
+  border: 1px solid #adb5bd;
+  border-radius: 4px;
+  background: #e9ecef;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+.mine-tile.safe { background: #198754; color: #fff; }
+.mine-tile.mine { background: #dc3545; color: #fff; }

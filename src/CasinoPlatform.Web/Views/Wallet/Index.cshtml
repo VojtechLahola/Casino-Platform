@@ -1,0 +1,23 @@
+@model WalletViewModel
+@{
+    ViewData["Title"] = "Peněženka";
+}
+<h1 class="h3">Peněženka</h1>
+<p>Aktuální zůstatek: <strong>@Model.Balance.ToString("N2")</strong> kreditů</p>
+
+<h2 class="h5 mt-4">Uplatnit promo kód</h2>
+<form asp-action="Redeem" method="post" class="row g-2 mb-4" style="max-width: 500px">
+    <div class="col-8">
+        <input asp-for="Redeem.Code" class="form-control" placeholder="Promo kód" />
+        <span asp-validation-for="Redeem.Code" class="text-danger"></span>
+    </div>
+    <div class="col-4">
+        <button type="submit" class="btn btn-primary w-100">Uplatnit</button>
+    </div>
+</form>
+
+<h2 class="h5">Historie transakcí</h2>
+<partial name="_TransactionsTable" model="(Model.Transactions.Items, false)" />
+<partial name="_Pager" model="(Model.Transactions.Page, Model.Transactions.TotalPages)" />
+
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

@@ -1,0 +1,13 @@
+@model PromoCodeEditDto
+@{
+    ViewData["Title"] = "Nový promo kód";
+}
+<h1 class="h3 mb-3">Nový promo kód</h1>
+<div class="row"><div class="col-lg-7">
+    <form asp-action="Create" method="post" novalidate>
+        <partial name="_Form" model="Model" />
+        <button type="submit" class="btn btn-primary">Vytvořit</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Zrušit</a>
+    </form>
+</div></div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

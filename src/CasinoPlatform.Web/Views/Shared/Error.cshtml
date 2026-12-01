@@ -1,0 +1,14 @@
+@model ErrorViewModel
+@{
+    ViewData["Title"] = "Chyba";
+}
+
+<div class="text-center py-5">
+    <h1 class="display-5 text-danger">Něco se pokazilo</h1>
+    <p class="lead">Při zpracování požadavku došlo k chybě. Zkuste to prosím znovu.</p>
+    @if (Model.ShowRequestId)
+    {
+        <p class="text-secondary small">Request ID: <code>@Model.RequestId</code></p>
+    }
+    <a asp-controller="Home" asp-action="Index" class="btn btn-primary">Zpět do lobby</a>
+</div>

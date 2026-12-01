@@ -1,0 +1,42 @@
+@model WheelViewModel
+@{
+    ViewData["Title"] = Model.Game.Name;
+}
+<partial name="_GameHeader" model="Model.Game" />
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Wheel" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="mb-3">
+                <label asp-for="Request.BetAmount" class="form-label"></label>
+                <input asp-for="Request.BetAmount" type="number" step="0.01" class="form-control" />
+                <span asp-validation-for="Request.BetAmount" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Roztočit kolo</button>
+        </form>
+    </div>
+
+    <div class="col-md-6">
+        @* Políčka kola – políčko, na kterém se kolo zastavilo, je zvýrazněné *@
+        <p>Políčka kola:</p>
+        <div class="d-flex flex-wrap gap-2 mb-3">
+            @for (var i = 0; i < Model.Segments.Count; i++)
+            {
+                var hit = Model.Result != null && Model.Result.SegmentIndex == i;
+                <span class="badge fs-6 @(hit ? "text-bg-warning" : "text-bg-secondary")">
+                    @Model.Segments[i].ToString("0.#")×
+                </span>
+            }
+        </div>
+
+        @if (Model.Result != null)
+        {
+            <partial name="_GameResult" model="Model.Result.Result" />
+        }
+    </div>
+</div>
+
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

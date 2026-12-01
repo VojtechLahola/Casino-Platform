@@ -1,0 +1,29 @@
+@model PromoCodeEditDto
+<div asp-validation-summary="ModelOnly" class="text-danger small mb-2"></div>
+<div class="mb-3">
+    <label asp-for="Code" class="form-label"></label>
+    <input asp-for="Code" class="form-control text-uppercase" />
+    <span asp-validation-for="Code" class="text-danger small"></span>
+</div>
+<div class="row">
+    <div class="col-sm-6 mb-3">
+        <label asp-for="Amount" class="form-label"></label>
+        <input asp-for="Amount" type="number" step="0.01" class="form-control" />
+        <span asp-validation-for="Amount" class="text-danger small"></span>
+    </div>
+    <div class="col-sm-6 mb-3">
+        <label asp-for="MaxUses" class="form-label"></label>
+        <input asp-for="MaxUses" class="form-control" />
+        <span asp-validation-for="MaxUses" class="text-danger small"></span>
+    </div>
+</div>
+<div class="mb-3">
+    <label asp-for="ValidUntil" class="form-label"></label>
+    <input asp-for="ValidUntil" class="form-control" />
+    <span asp-validation-for="ValidUntil" class="text-danger small"></span>
+    <div class="form-text">Nevyplněno = bez omezení.</div>
+</div>
+<div class="form-check mb-3">
+    <input asp-for="IsActive" class="form-check-input" />
+    <label asp-for="IsActive" class="form-check-label"></label>
+</div>

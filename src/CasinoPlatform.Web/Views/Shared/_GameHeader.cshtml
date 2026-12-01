@@ -1,0 +1,10 @@
+@model GameDto
+<h1 class="h3">@Model.Name</h1>
+<p class="text-secondary">
+    @Model.Description<br />
+    Sázka: @Model.MinBet.ToString("N2") – @Model.MaxBet.ToString("N2")
+</p>
+@if (!Model.IsActive)
+{
+    <div class="alert alert-warning">Tato hra je momentálně vypnutá.</div>
+}

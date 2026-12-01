@@ -1,0 +1,63 @@
+@model LobbyViewModel
+@{
+    ViewData["Title"] = "Hry";
+
+    // Název akce v GamesController pro každý typ hry
+    string ActionFor(GameType type) => type switch
+    {
+        GameType.CoinFlip => "CoinFlip",
+        GameType.WheelOfFortune => "Wheel",
+        GameType.Dice => "Dice",
+        _ => "Mines"
+    };
+}
+
+<h1 class="h3">Casino Platform</h1>
+@if (Model.Balance != null)
+{
+    <p>Tvůj zůstatek: <strong>@Model.Balance.Value.ToString("N2")</strong> kreditů</p>
+}
+else
+{
+    <p>Pro hraní se <a asp-controller="Account" asp-action="Register">zaregistruj</a> – dostaneš uvítací bonus.</p>
+}
+
+<div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-3 mb-4">
+    @foreach (var game in Model.Games)
+    {
+        <div class="col">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h2 class="h5">@game.Name</h2>
+                    <p class="small text-secondary">@game.Description</p>
+                </div>
+                <div class="card-footer">
+                    @if (game.IsActive)
+                    {
+                        <a class="btn btn-primary w-100" asp-controller="Games" asp-action="@ActionFor(game.Type)">Hrát</a>
+                    }
+                    else
+                    {
+                        <span class="text-secondary">Hra je vypnutá</span>
+                    }
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<h2 class="h5">Poslední hry v kasinu</h2>
+<table class="table table-sm table-striped">
+    <thead><tr><th>Hráč</th><th>Hra</th><th class="text-end">Sázka</th><th class="text-end">Výplata</th></tr></thead>
+    <tbody>
+        @foreach (var log in Model.RecentGames)
+        {
+            <tr>
+                <td>@log.UserName</td>
+                <td>@log.GameName</td>
+                <td class="text-end">@log.BetAmount.ToString("N2")</td>
+                <td class="text-end">@log.Payout.ToString("N2")</td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,32 @@
+@{
+    Layout = "/Views/Shared/_Layout.cshtml";
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString();
+    string Active(string name) => controller == name ? "active" : "";
+    var isAdmin = User.IsInRole(Roles.Admin);
+}
+<div class="row g-4">
+    <aside class="col-lg-2">
+        <div class="small text-uppercase text-secondary mb-2">Administrace · @(isAdmin ? "Admin" : "Manager")</div>
+        <nav class="nav nav-pills flex-lg-column flex-row flex-wrap gap-1">
+            <a class="nav-link @Active("Dashboard")" asp-area="Admin" asp-controller="Dashboard" asp-action="Index">Přehled</a>
+            @if (isAdmin)
+            {
+                <a class="nav-link @Active("Users")" asp-area="Admin" asp-controller="Users" asp-action="Index">Uživatelé</a>
+            }
+            <a class="nav-link @Active("Games")" asp-area="Admin" asp-controller="Games" asp-action="Index">Hry</a>
+            <a class="nav-link @Active("PromoCodes")" asp-area="Admin" asp-controller="PromoCodes" asp-action="Index">Promo kódy</a>
+            <a class="nav-link @Active("GameLogs")" asp-area="Admin" asp-controller="GameLogs" asp-action="Index">Historie her</a>
+            <a class="nav-link @Active("Transactions")" asp-area="Admin" asp-controller="Transactions" asp-action="Index">Transakce</a>
+            @if (isAdmin)
+            {
+                <a class="nav-link @Active("Settings")" asp-area="Admin" asp-controller="Settings" asp-action="Index">Nastavení</a>
+            }
+        </nav>
+    </aside>
+    <section class="col-lg-10">
+        @RenderBody()
+    </section>
+</div>
+@section Scripts {
+    @await RenderSectionAsync("Scripts", required: false)
+}

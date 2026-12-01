@@ -1,0 +1,14 @@
+@model GameResultDto
+@{
+    // Výhra = dostal víc, než vsadil; částečná výhra = něco se vrátilo (např. 0.5×); jinak prohra
+    string label;
+    string css;
+    if (Model.Payout > Model.BetAmount) { label = "Výhra"; css = "alert-success"; }
+    else if (Model.Payout > 0) { label = "Částečná výhra"; css = "alert-warning"; }
+    else { label = "Prohra"; css = "alert-danger"; }
+}
+<div class="alert @css">
+    <strong>@label</strong> – @Model.Outcome<br />
+    Sázka @Model.BetAmount.ToString("N2") × @Model.Multiplier.ToString("0.####") = @Model.Payout.ToString("N2")<br />
+    Nový zůstatek: @Model.NewBalance.ToString("N2")
+</div>

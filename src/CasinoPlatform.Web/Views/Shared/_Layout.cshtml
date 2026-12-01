@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] – Casino Platform</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+        <div class="container">
+            <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">Casino Platform</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link" asp-area="" asp-controller="Home" asp-action="Index">Hry</a></li>
+                    <li class="nav-item"><a class="nav-link" asp-area="" asp-controller="Home" asp-action="Rules">Pravidla</a></li>
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <li class="nav-item"><a class="nav-link" asp-area="" asp-controller="History" asp-action="Index">Moje hry</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-area="" asp-controller="Wallet" asp-action="Index">Peněženka</a></li>
+                    }
+                    @if (User.IsInRole(Roles.Admin) || User.IsInRole(Roles.Manager))
+                    {
+                        <li class="nav-item"><a class="nav-link" asp-area="Admin" asp-controller="Dashboard" asp-action="Index">Administrace</a></li>
+                    }
+                </ul>
+
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    @await Component.InvokeAsync("Balance")
+                    <span class="navbar-text me-3">@User.Identity.Name</span>
+                    <form asp-area="" asp-controller="Account" asp-action="Logout" method="post">
+                        <button type="submit" class="btn btn-sm btn-outline-light">Odhlásit</button>
+                    </form>
+                }
+                else
+                {
+                    <a class="btn btn-sm btn-outline-light me-2" asp-area="" asp-controller="Account" asp-action="Login">Přihlásit</a>
+                    <a class="btn btn-sm btn-light" asp-area="" asp-controller="Account" asp-action="Register">Registrace</a>
+                }
+            </div>
+        </div>
+    </nav>
+
+    <main class="container pb-4">
+        <partial name="_Alerts" />
+        @RenderBody()
+    </main>
+
+    <footer class="container border-top py-3 text-secondary small">
+        Casino Platform – školní projekt (Lahola, Šubert). Hraje se pouze o virtuální kredity.
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
